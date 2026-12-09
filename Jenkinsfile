@@ -18,7 +18,9 @@ pipeline {
             }
         }
         stage('docker stop last container') {
-            sh 'docker stop basics-devops'
+            steps {
+                sh 'docker stop basics-devops'
+                }
         }
         stage('docker run') {
             steps {
