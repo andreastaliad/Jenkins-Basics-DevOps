@@ -17,9 +17,12 @@ pipeline {
                 sh 'docker build -t $IMAGE .'
             }
         }
+        stage('docker stop last container') {
+            sh 'docker stop basics-devops'
+        }
         stage('docker run') {
             steps {
-                sh 'docker run --rm -p 8082:8082 ghcr.io/andreastaliad/jenkins-basics-devops'
+                sh 'docker run --rm -p 8082:8082 --name basics-devops ghcr.io/andreastaliad/jenkins-basics-devops'
             }
         }
         
