@@ -4,7 +4,7 @@ pipeline {
         githubPush()
     }
     environment {
-        IMAGE = "jenkins-basics-devops:$BUILD_NUMBER"
+        IMAGE = "ghcr.io/andreastaliad/jenkins-basics-devops:${BUILD_NUMBER}"
     }
     stages {
         stage('Build') {
@@ -14,7 +14,7 @@ pipeline {
         }
         stage('docker build') {
             steps {
-                sh 'docker build -t ghcr.io/andreastaliad/jenkins-basics-devops .'
+                sh 'docker build -t $IMAGE .'
             }
         }
         stage('docker run') {
