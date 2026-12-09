@@ -3,6 +3,9 @@ pipeline {
     triggers {
         githubPush()
     }
+    environment {
+        IMAGE = "jenkins-basics-devops:$BUILD_NUMBER"
+    }
     stages {
         stage('Build') {
             steps {
